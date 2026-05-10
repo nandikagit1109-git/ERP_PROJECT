@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/teacher/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>✏️ Edit Student Attendance — {{ name }}</h2>
+
+        {% if message %}
+        <div class="success-box">{{ message }}</div>
+        {% endif %}
+
+        <form method="GET">
+            <div class="form-group">
+                <label>Select Student</label>
+                <select name="roll" onchange="this.form.submit()">
+                    <option value="">-- Select Student --</option>
+                    {% for student in students %}
+                    <option value="{{ student[1] }}"
+                        {% if student[1] == selected_roll %}selected{% endif %}>
+                        {{ student[0] }} ({{ student[1] }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+
+        {% if selected_roll %}
+        <h3>Records — {{ sel_name }} ({{ selected_roll }})</h3>
+        <p style="color:#888; font-size:0.9em;">⚠️ You can edit any attendance record you marked for this student.</p>
+
+        {% if records %}
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Lecture</th>
+                <th>Current Status</th>
+                <th>Change To</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row[1] }}</td>
+                <td>Lecture {{ row[2] }}</td>
+                <td>
+                    {% if row[3] == "Present" %}
+                        <span class="badge-green">✅ Present</span>
+                    {% else %}
+                        <span class="badge-red">❌ Absent</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" style="display:inline">
+                        <input type="hidden" name="att_id" value="{{ row[0] }}"/>
+                        <input type="hidden" name="roll"   value="{{ selected_roll }}"/>
+                        <select name="new_status">
+                            <option value="Present" {% if row[3]=='Present' %}selected{% endif %}>✅ Present</option>
+                            <option value="Absent"  {% if row[3]=='Absent'  %}selected{% endif %}>❌ Absent</option>
+                        </select>
+                        <button type="submit" class="btn-edit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="text-align:center; color:#888; margin-top:20px;">No records found for this student in your lectures.</p>
+        {% endif %}
+        {% endif %}
+
+        <br>
+        <a href="/teacher/dashboard" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>

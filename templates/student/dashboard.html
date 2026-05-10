@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>Welcome, {{ name }}! 👋</h2>
+        <p>Student Dashboard</p>
+
+        {% if pending > 0 %}
+        <div class="warn-box">
+            ⏳ You have <strong>{{ pending }}</strong> pending request(s) awaiting teacher approval.
+        </div>
+        {% endif %}
+
+        <div class="card-grid">
+            <a href="/student/attendance" class="card">
+                <div class="card-icon">📅</div>
+                <div class="card-title">My Attendance</div>
+                <div class="card-desc">View lecture wise attendance</div>
+            </a>
+            <a href="/student/timetable" class="card">
+                <div class="card-icon">📆</div>
+                <div class="card-title">My Timetable</div>
+                <div class="card-desc">View weekly class schedule</div>
+            </a>
+            <a href="/student/requests" class="card">
+                <div class="card-icon">📬</div>
+                <div class="card-title">My Requests</div>
+                <div class="card-desc">Medical, early intimation &amp; activity requests</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

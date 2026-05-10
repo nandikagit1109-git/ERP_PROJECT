@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/teacher/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📅 Attendance Marked by {{ name }}</h2>
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Lecture No</th>
+                <th>Roll</th>
+                <th>Student Name</th>
+                <th>Status</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>Lecture {{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>
+                    {% if row[4] == "Present" %}
+                        <span class="badge-green">✅ Present</span>
+                    {% else %}
+                        <span class="badge-red">❌ Absent</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if records|length == 0 %}
+        <p style="text-align:center; margin-top:20px; color:#888">
+            No attendance marked yet!
+        </p>
+        {% endif %}
+
+        <br>
+        <a href="/teacher/dashboard" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Requests</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/student/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📬 My Requests — {{ name }}</h2>
+
+        {% if message %}
+        <div class="success-box">{{ message }}</div>
+        {% endif %}
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <div class="form-box">
+            <h3>Submit New Request</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Request Type</label>
+                    <select name="type" required onchange="updateInfo(this.value)">
+                        <option value="">-- Select Type --</option>
+                        <option value="medical">🏥 Medical (Post-absence, requires document)</option>
+                        <option value="early_intimation">📢 Early Intimation (Prior absence notice)</option>
+                        <option value="activity">🎭 College Activity (Present elsewhere in college)</option>
+                    </select>
+                </div>
+
+                <div id="type-info" class="warn-box" style="display:none;"></div>
+
+                <div class="form-group">
+                    <label>Date of Absence</label>
+                    <input type="date" name="date" required/>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Lectures Missed</label>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
+                        {% for i in range(1, 9) %}
+                        <label style="display:flex; align-items:center; gap:5px; font-weight:normal;">
+                            <input type="checkbox" name="lecture_nos" value="{{ i }}"/>
+                            Lec {{ i }}
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Reason / Details</label>
+                    <textarea name="reason" rows="3" placeholder="Explain the reason clearly..." required
+                              style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-family:inherit;"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Request ✅</button>
+            </form>
+        </div>
+
+        <h3 style="margin-top:30px;">My Previous Requests</h3>
+        {% if my_requests %}
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Lectures</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Remark</th>
+            </tr>
+            {% for req in my_requests %}
+            <tr>
+                <td>
+                    {% if req[3] == 'medical' %}🏥 Medical
+                    {% elif req[3] == 'early_intimation' %}📢 Early Intimation
+                    {% else %}🎭 Activity{% endif %}
+                </td>
+                <td>{{ req[4] }}</td>
+                <td>Lec {{ req[5] }}</td>
+                <td>{{ req[6] }}</td>
+                <td>
+                    {% if req[7] == 'pending' %}
+                        <span class="badge-yellow">⏳ Pending</span>
+                    {% elif req[7] == 'approved' %}
+                        <span class="badge-green">✅ Approved</span>
+                    {% else %}
+                        <span class="badge-red">❌ Rejected</span>
+                    {% endif %}
+                </td>
+                <td>{{ req[8] or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="text-align:center; color:#888; margin-top:20px;">No requests submitted yet!</p>
+        {% endif %}
+
+        <br>
+        <a href="/student/dashboard" class="btn">⬅ Back</a>
+    </div>
+
+    <script>
+        const infoMessages = {
+            medical: "🏥 <strong>Medical Request:</strong> Use this after an absence due to illness. Your teacher will review it.",
+            early_intimation: "📢 <strong>Early Intimation:</strong> Submit this BEFORE your absence to inform teachers in advance.",
+            activity: "🎭 <strong>College Activity:</strong> Use this if you were present in college but attending a different official activity."
+        };
+        function updateInfo(val) {
+            const box = document.getElementById('type-info');
+            if (val && infoMessages[val]) {
+                box.innerHTML = infoMessages[val];
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

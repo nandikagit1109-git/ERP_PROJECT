@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>Welcome, Admin! 👨‍💼</h2>
+        <p>PSIT ERP Admin Panel</p>
+
+        <div class="stat-grid">
+            <div class="stat-card blue">
+                <div class="stat-num">{{ students }}</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-num">{{ teachers }}</div>
+                <div class="stat-label">Total Teachers</div>
+            </div>
+            <div class="stat-card {% if pending > 0 %}red{% else %}blue{% endif %}">
+                <div class="stat-num">{{ pending }}</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            <a href="/admin/add_student" class="card">
+                <div class="card-icon">👨‍🎓</div>
+                <div class="card-title">Manage Students</div>
+                <div class="card-desc">Add or delete students</div>
+            </a>
+            <a href="/admin/add_teacher" class="card">
+                <div class="card-icon">👨‍🏫</div>
+                <div class="card-title">Manage Teachers</div>
+                <div class="card-desc">Add or delete teachers</div>
+            </a>
+            <a href="/admin/view_attendance" class="card">
+                <div class="card-icon">📅</div>
+                <div class="card-title">View Attendance</div>
+                <div class="card-desc">View any student's attendance</div>
+            </a>
+            <a href="/admin/edit_attendance" class="card">
+                <div class="card-icon">🔧</div>
+                <div class="card-title">Edit Attendance</div>
+                <div class="card-desc">Correct attendance (last 2 days only)</div>
+            </a>
+            <a href="/admin/edit_timetable" class="card">
+                <div class="card-icon">📆</div>
+                <div class="card-title">Edit Timetable</div>
+                <div class="card-desc">Add, edit or remove timetable entries</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/teacher/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📝 Mark Attendance — {{ name }}</h2>
+        <p>Today: <strong>{{ today }}</strong> | Date: <strong>{{ date }}</strong></p>
+
+        {% if lectures %}
+        <form method="POST">
+            <!-- Select Lecture -->
+            <div class="form-group">
+                <label>Select Lecture</label>
+                <select name="lecture_no" required>
+                    <option value="">-- Select Lecture --</option>
+                    {% for lec in lectures %}
+                    <option value="{{ lec[0] }}">
+                        Lecture {{ lec[0] }} — {{ lec[1] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Students List -->
+            <table>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                </tr>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student[1] }}</td>
+                    <td>{{ student[0] }}</td>
+                    <td>
+                        <label class="radio-label green">
+                            <input type="radio"
+                                   name="status_{{ student[1] }}"
+                                   value="Present" checked/>
+                            ✅ Present
+                        </label>
+                        &nbsp;
+                        <label class="radio-label red">
+                            <input type="radio"
+                                   name="status_{{ student[1] }}"
+                                   value="Absent"/>
+                            ❌ Absent
+                        </label>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <br>
+            <button type="submit" class="btn-submit">
+                Save Attendance ✅
+            </button>
+        </form>
+
+        {% else %}
+        <div class="warn-box">
+            ⚠️ You have no lectures scheduled for today ({{ today }})!
+        </div>
+        {% endif %}
+
+        <br>
+        <a href="/teacher/dashboard" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>

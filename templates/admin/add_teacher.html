@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Teachers</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>👨‍🏫 Manage Teachers</h2>
+
+        {% if message %}
+        <div class="success-box">{{ message }}</div>
+        {% endif %}
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <!-- Add Teacher Form -->
+        <div class="form-box">
+            <h3>Add New Teacher</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Teacher Name</label>
+                    <input type="text" name="name" placeholder="Enter full name" required/>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Enter username" required/>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="text" name="password" placeholder="Enter password" required/>
+                </div>
+                <button type="submit" class="btn-submit">Add Teacher ✅</button>
+            </form>
+        </div>
+
+        <!-- Teachers List -->
+        <h3 style="margin-top:30px">All Teachers</h3>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Action</th>
+            </tr>
+            {% for teacher in teachers %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ teacher[1] }}</td>
+                <td>{{ teacher[2] }}</td>
+                <td>{{ teacher[3] }}</td>
+                <td>
+                    <a href="/admin/delete_teacher/{{ teacher[0] }}"
+                       onclick="return confirm('Delete {{ teacher[1] }}?')"
+                       class="btn-delete">
+                        🗑️ Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if teachers|length == 0 %}
+        <p style="text-align:center; margin-top:20px; color:#888">
+            No teachers added yet!
+        </p>
+        {% endif %}
+
+        <br>
+        <a href="/admin/dashboard" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>

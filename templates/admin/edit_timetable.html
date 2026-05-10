@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Timetable</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📆 Edit Timetable</h2>
+
+        {% if message %}
+        <div class="success-box">{{ message }}</div>
+        {% endif %}
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <div class="form-box">
+            <h3>➕ Add New Timetable Entry</h3>
+            <form method="POST">
+                <input type="hidden" name="action" value="add"/>
+                <div class="form-group">
+                    <label>Day</label>
+                    <select name="day" required>
+                        {% for day in days %}
+                        <option value="{{ day }}">{{ day }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Lecture No (1–8)</label>
+                    <select name="lecture_no" required>
+                        {% for i in range(1, 9) %}
+                        <option value="{{ i }}">Lecture {{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Teacher</label>
+                    <select name="teacher_name" required>
+                        {% for t in teachers %}
+                        <option value="{{ t[0] }}">{{ t[0] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject Code</label>
+                    <input type="text" name="subject" placeholder="e.g. CS-201" required/>
+                </div>
+                <button type="submit" class="btn-submit">Add Entry ✅</button>
+            </form>
+        </div>
+
+        {% for day in days %}
+        <div class="timetable-day" style="margin-top:25px;">
+            <h3 class="day-header">📅 {{ day }}</h3>
+            {% if timetable[day] %}
+            <table>
+                <tr>
+                    <th>Lecture</th>
+                    <th>Subject</th>
+                    <th>Teacher</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+                {% for lec in timetable[day] %}
+                <tr>
+                    <td>Lecture {{ lec[1] }}</td>
+                    <td>{{ lec[2] }}</td>
+                    <td>{{ lec[3] }}</td>
+                    <td>
+                        <button onclick="showEdit('{{ lec[0] }}','{{ lec[2] }}','{{ lec[3] }}')" class="btn-edit">✏️ Edit</button>
+                    </td>
+                    <td>
+                        <form method="POST" style="display:inline"
+                              onsubmit="return confirm('Delete this entry?')">
+                            <input type="hidden" name="action" value="delete"/>
+                            <input type="hidden" name="tt_id"  value="{{ lec[0] }}"/>
+                            <button type="submit" class="btn-delete">🗑️ Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p style="color:#888; padding:10px;">No entries for this day.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <!-- Edit Modal -->
+        <div id="editModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+             background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+            <div style="background:#fff; padding:30px; border-radius:12px; min-width:350px;">
+                <h3>✏️ Edit Entry</h3>
+                <form method="POST">
+                    <input type="hidden" name="action" value="update"/>
+                    <input type="hidden" name="tt_id"  id="edit_tt_id"/>
+                    <div class="form-group">
+                        <label>Subject Code</label>
+                        <input type="text" name="subject" id="edit_subject" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>Teacher</label>
+                        <select name="teacher_name" id="edit_teacher">
+                            {% for t in teachers %}
+                            <option value="{{ t[0] }}">{{ t[0] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Save ✅</button>
+                    <button type="button" onclick="hideEdit()" class="btn" style="margin-left:10px;">Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <br>
+        <a href="/admin/dashboard" class="btn">⬅ Back</a>
+    </div>
+
+    <script>
+        function showEdit(id, subject, teacher) {
+            document.getElementById('edit_tt_id').value   = id;
+            document.getElementById('edit_subject').value = subject;
+            const sel = document.getElementById('edit_teacher');
+            for (let opt of sel.options) {
+                opt.selected = opt.value === teacher;
+            }
+            document.getElementById('editModal').style.display = 'flex';
+        }
+        function hideEdit() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

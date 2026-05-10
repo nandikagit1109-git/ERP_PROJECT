@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/teacher/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>✏️ Edit Student Details</h2>
+
+        {% if message %}
+        <div class="success-box">{{ message }}</div>
+        {% endif %}
+
+        <table>
+            <tr>
+                <th>Roll</th>
+                <th>Name</th>
+                <th>Action</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student[2] }}</td>
+                <td>{{ student[1] }}</td>
+                <td>
+                    <button onclick="fillForm('{{ student[0] }}','{{ student[1] }}','{{ student[2] }}','{{ student[3] }}')"
+                            class="btn-edit">
+                        ✏️ Edit
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Edit Form -->
+        <div class="edit-form" id="editForm" style="display:none">
+            <h3>Edit Student</h3>
+            <form method="POST">
+                <input type="hidden" name="student_id" id="student_id"/>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" id="edit_name" required/>
+                </div>
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" name="roll" id="edit_roll" required/>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="text" name="password" id="edit_password" required/>
+                </div>
+                <button type="submit" class="btn-submit">Save Changes ✅</button>
+                <button type="button" onclick="hideForm()" class="btn">Cancel</button>
+            </form>
+        </div>
+
+        <br>
+        <a href="/teacher/dashboard" class="btn">⬅ Back</a>
+    </div>
+
+    <script>
+        function fillForm(id, name, roll, password) {
+            document.getElementById('student_id').value  = id;
+            document.getElementById('edit_name').value     = name;
+            document.getElementById('edit_roll').value     = roll;
+            document.getElementById('edit_password').value = password;
+            document.getElementById('editForm').style.display = 'block';
+            document.getElementById('editForm').scrollIntoView();
+        }
+        function hideForm() {
+            document.getElementById('editForm').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

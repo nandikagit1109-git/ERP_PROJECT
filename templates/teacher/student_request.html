@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Requests</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/teacher/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📬 Student Requests — {{ name }}</h2>
+
+        {% if message %}
+        <div class="success-box">{{ message }}</div>
+        {% endif %}
+
+        {% if requests %}
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>Roll</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Lectures</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req[2] }}</td>
+                <td>{{ req[1] }}</td>
+                <td>
+                    {% if req[3] == 'medical' %}🏥 Medical
+                    {% elif req[3] == 'early_intimation' %}📢 Early Intimation
+                    {% else %}🎭 Activity{% endif %}
+                </td>
+                <td>{{ req[4] }}</td>
+                <td>Lec {{ req[5] }}</td>
+                <td>{{ req[6] }}</td>
+                <td>
+                    {% if req[7] == 'pending' %}
+                        <span class="badge-yellow">⏳ Pending</span>
+                    {% elif req[7] == 'approved' %}
+                        <span class="badge-green">✅ Approved</span>
+                    {% else %}
+                        <span class="badge-red">❌ Rejected</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if req[7] == 'pending' %}
+                    <button onclick="showAction({{ req[0] }})" class="btn-edit">Review</button>
+                    <div id="action_{{ req[0] }}" style="display:none; margin-top:8px;">
+                        <form method="POST">
+                            <input type="hidden" name="req_id" value="{{ req[0] }}"/>
+                            <div class="form-group">
+                                <label>Remark (optional)</label>
+                                <input type="text" name="remark" placeholder="Add a remark..."/>
+                            </div>
+                            <button type="submit" name="action" value="approved" class="btn-submit" style="margin-right:8px;">✅ Approve</button>
+                            <button type="submit" name="action" value="rejected" class="btn-delete">❌ Reject</button>
+                        </form>
+                    </div>
+                    {% else %}
+                        <span style="color:#888; font-size:0.85em;">{{ req[8] }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="text-align:center; margin-top:30px; color:#888;">No student requests yet!</p>
+        {% endif %}
+
+        <br>
+        <a href="/teacher/dashboard" class="btn">⬅ Back</a>
+    </div>
+
+    <script>
+        function showAction(id) {
+            const el = document.getElementById('action_' + id);
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

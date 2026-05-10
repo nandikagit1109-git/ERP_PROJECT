@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Schedule</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/teacher/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📋 My Weekly Schedule — {{ name }}</h2>
+
+        {% for day in days %}
+        <div class="timetable-day">
+            <h3 class="day-header {% if day == today %}day-today{% endif %}">
+                📅 {{ day }} {% if day == today %}<span class="badge-green">Today</span>{% endif %}
+            </h3>
+            {% if schedule[day] %}
+            <table>
+                <tr>
+                    <th>Lecture</th>
+                    <th>Time</th>
+                    <th>Subject</th>
+                </tr>
+                {% for lec in schedule[day] %}
+                <tr>
+                    <td>Lecture {{ lec[0] }}</td>
+                    <td>
+                        {% if lec[0] == 1 %}09:25 - 10:15
+                        {% elif lec[0] == 2 %}10:15 - 11:05
+                        {% elif lec[0] == 3 %}11:15 - 12:05
+                        {% elif lec[0] == 4 %}12:05 - 12:55
+                        {% elif lec[0] == 5 %}01:45 - 02:30
+                        {% elif lec[0] == 6 %}02:30 - 03:15
+                        {% elif lec[0] == 7 %}03:25 - 04:10
+                        {% elif lec[0] == 8 %}04:10 - 04:55
+                        {% endif %}
+                    </td>
+                    <td>{{ lec[1] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p style="color:#888; padding:10px;">No lectures scheduled.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <br>
+        <a href="/teacher/dashboard" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>

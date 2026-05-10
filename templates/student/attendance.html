@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/student/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📅 Attendance — {{ name }}</h2>
+
+        <!-- Summary Cards -->
+        <div class="stat-grid">
+            <div class="stat-card blue">
+                <div class="stat-num">{{ total }}</div>
+                <div class="stat-label">Total Lectures</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-num">{{ present }}</div>
+                <div class="stat-label">Present</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-num">{{ absent }}</div>
+                <div class="stat-label">Absent</div>
+            </div>
+            <div class="stat-card {% if percent >= 75 %}green{% else %}red{% endif %}">
+                <div class="stat-num">{{ percent }}%</div>
+                <div class="stat-label">Percentage</div>
+            </div>
+        </div>
+
+        {% if percent < 75 %}
+        <div class="warn-box">
+            ⚠️ Your attendance is below 75%! You need to attend more lectures!
+        </div>
+        {% endif %}
+
+        <!-- Attendance Table -->
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Lecture No</th>
+                <th>Status</th>
+                <th>Teacher</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>Lecture {{ row[1] }}</td>
+                <td>
+                    {% if row[2] == "Present" %}
+                        <span class="badge-green">✅ Present</span>
+                    {% else %}
+                        <span class="badge-red">❌ Absent</span>
+                    {% endif %}
+                </td>
+                <td>{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if records|length == 0 %}
+        <p style="text-align:center; margin-top:20px; color:#888">
+            No attendance records found yet!
+        </p>
+        {% endif %}
+
+        <br>
+        <a href="/student/dashboard" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>

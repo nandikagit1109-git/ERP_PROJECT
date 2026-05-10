@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PSIT ERP Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+    <div class="login-overlay">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>🏫 PSIT</h1>
+                <h3>Pranveer Singh Institute of Technology</h3>
+                <p>ERP Portal</p>
+            </div>
+
+            {% if error %}
+                <div class="error-box">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Login As</label>
+                    <select name="role" required>
+                        <option value="">-- Select Role --</option>
+                        <option value="student">👨‍🎓 Student</option>
+                        <option value="teacher">👨‍🏫 Teacher</option>
+                        <option value="admin">👨‍💼 Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Username / Roll Number</label>
+                    <input type="text" name="username"
+                           placeholder="Enter username or roll number" required/>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Enter password" required/>
+                </div>
+
+                <button type="submit" class="login-btn">Login →</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <span>🏫 PSIT ERP</span>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/logout">Logout 🚪</a>
+    </div>
+
+    <div class="container">
+        <h2>📅 View Student Attendance</h2>
+
+        <!-- Select Student -->
+        <form method="GET">
+            <div class="form-group">
+                <label>Select Student</label>
+                <select name="roll" onchange="this.form.submit()">
+                    <option value="">-- Select Student --</option>
+                    {% for student in students %}
+                    <option value="{{ student[2] }}"
+                        {% if student[2] == selected_roll %}selected{% endif %}>
+                        {{ student[1] }} ({{ student[2] }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+
+        {% if selected_roll %}
+        <h3>Attendance — {{ sel_name }} ({{ selected_roll }})</h3>
+
+        <!-- Summary -->
+        <div class="stat-grid">
+            <div class="stat-card blue">
+                <div class="stat-num">{{ total }}</div>
+                <div class="stat-label">Total Lectures</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-num">{{ present }}</div>
+                <div class="stat-label">Present</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-num">{{ absent }}</div>
+                <div class="stat-label">Absent</div>
+            </div>
+            <div class="stat-card {% if percent >= 75 %}green{% else %}red{% endif %}">
+                <div class="stat-num">{{ percent }}%</div>
+                <div class="stat-label">Percentage</div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Lecture No</th>
+                <th>Status</th>
+                <th>Teacher</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>Lecture {{ row[1] }}</td>
+                <td>
+                    {% if row[2] == "Present" %}
+                        <span class="badge-green">✅ Present</span>
+                    {% else %}
+                        <span class="badge-red">❌ Absent</span>
+                    {% endif %}
+                </td>
+                <td>{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if records|length == 0 %}
+        <p style="text-align:center; margin-top:20px; color:#888">
+            No attendance records found!
+        </p>
+        {% endif %}
+        {% endif %}
+
+        <br>
+        <a href="/admin/dashboard" class="btn">⬅ Back</a>
+    </div>
+</body>
+</html>
